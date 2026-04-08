@@ -3,18 +3,19 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "support-ticket-triage-env"
-version = "1.0.0"
-description = "Real-world AI Support Ticket Triage agent environment for OpenEnv"
+name = "support-ticket-ai-triage"
+version = "2.0.0"
+description = "Enterprise-grade AI agent environment for customer support triage"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.111.0",
     "uvicorn>=0.29.0",
     "pydantic>=2.7.1",
-    "openai>=2.7.2",
+    "openai>=1.0.0",
     "httpx>=0.27.0",
     "python-dotenv>=1.0.1",
-    "openenv-core[core]>=0.2.2"
+    "openenv-core[core]>=0.2.2",
+    "aiofiles>=23.2.1"
 ]
 
 [project.scripts]

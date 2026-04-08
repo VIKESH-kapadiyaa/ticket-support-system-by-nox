@@ -1,6 +1,6 @@
 spec_version: "1.0"
-name: "support-ticket-triage-env"
-description: "Real-world AI Support Ticket Triage agent environment for OpenEnv"
+name: "support-ticket-ai-triage"
+description: "Enterprise AI agent environment for customer support ticket triage"
 type: "environment"
 entry_point: "server.app:app"
 image: "python:3.11-slim-bookworm"
@@ -28,6 +28,26 @@ tasks:
     grader: true
     grader_endpoint: "/grade/hard"
 
+action_space:
+  type: "object"
+  properties:
+    action:
+      type: "string"
+      enum: ["read_ticket", "set_field", "submit"]
+      description: "The action to take"
+    parameters:
+      type: "object"
+      description: "Action parameters (field/value for set_field, all fields for submit)"
+
+observation_space:
+  type: "string"
+  description: "Text observation of the ticket and triage feedback"
+
 metadata:
   author: "Naveen2304"
   real_world: true
+  domain: "customer_support"
+  tags:
+    - openenv
+    - support-triage
+    - enterprise
